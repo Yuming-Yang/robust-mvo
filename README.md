@@ -23,11 +23,13 @@ The demo estimates a covariance with N = 50 and T = 60, drops an asset with half
 
 ```
 net-long start, tight trade limits
-  level 2, gross 0.526, net +1.50e-15
+  level 2, gross 0.526, net ~1e-15
   reason: level 0 -> 2: pre-check: dollar neutrality unreachable: reachable net exposure is [0.5, 1.46]
   frozen: {3: 'alpha not finite'}
   relaxed ('max_trade',): max_trade by 0.0443
 ```
+
+This is the script's output except for the net exposure. Its printed value is floating-point rounding error of order 1e-15, which differs between platforms and BLAS builds, so it is shown as `~1e-15`.
 
 ## Results: covariance stabilization when N is close to T
 
@@ -43,9 +45,11 @@ Strong market factor:
 | 0.9 | sample | −705 | 0.01 | 1.2e4 |
 | 0.9 | Ledoit–Wolf | −0.52 | 0.43 | 119 |
 | 0.9 | clipping | 0.95 | 0.99 | 93 |
-| 1.5 | sample | −2.4e16 | 4.9e−17 | inf |
+| 1.5 | sample | −2.4e16 | ~1e−16 | inf |
 | 1.5 | Ledoit–Wolf | −0.38 | 0.44 | 74 |
 | 1.5 | clipping | 0.92 | 0.93 | 97 |
+
+The sample risk ratio at N/T = 1.5 is of the order of machine precision, about 1e−16. Its exact value is floating-point rounding error and varies with platform and BLAS build.
 
 Weak factors: in the notebook, over eight ratios of N/T from 0.1 to 1.5, Ledoit–Wolf efficiency stays between 0.82 and 0.93 and clipping between 0.94 and 1.00. The sample covariance is below 0 from N/T = 0.5 on in both regimes.
 
